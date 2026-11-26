@@ -1,0 +1,10 @@
+{
+  "name": "policy-preview-lite",
+  "displayName": "백번 미리 묻다",
+  "version": "1.0.0",
+  "author": {
+    "name": "hosungseo"
+  },
+  "description": "공개 또는 가상 정책 한 줄을 현장 인터뷰 질문 세 개로 바꿉니다.",
+  "icon": "./icon.svg"
+}
