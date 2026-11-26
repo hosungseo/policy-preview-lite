@@ -6,5 +6,8 @@
     "name": "hosungseo"
   },
   "description": "공개 또는 가상 정책 한 줄을 현장 인터뷰 질문 세 개로 바꿉니다.",
-  "icon": "./icon.svg"
+  "icon": "./icon.svg",
+  "privacyPolicyUrl": "https://github.com/hosungseo/policy-preview-lite/blob/main/plugin/PRIVACY.md",
+  "supportUrl": "https://github.com/hosungseo/policy-preview-lite/issues",
+  "repository": "https://github.com/hosungseo/policy-preview-lite"
 }

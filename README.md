@@ -6,3 +6,7 @@
 - [스킬 원본](plugin/skills/policy-preview-lite/SKILL.md): Claude의 플러그인 추가 화면에서 이 마크다운 파일을 업로드할 수도 있습니다.
 
 실제 문서나 개인정보 대신 공개·가상 문구를 사용하세요.
+
+## 선택: Claude Code에서 Skills over MCP 사용
+
+[MCP 실행 및 테스트 안내](mcp/README.md). 로컬 서버가 동일한 스킬 지침을 제공하며 사용자의 정책 문구는 서버로 전달할 필요가 없습니다. 호환되는 Claude Code 터미널에서 저장소를 내려받은 후 `claude mcp add --transport stdio policy-preview-lite -- node /absolute/path/to/mcp/server.mjs`로 연결하세요. 이 로컬 프로그램은 Claude 웹용 원격 커넥터 URL이 아닙니다. 디렉터리 심사 대상은 `plugin/` 단독입니다.
