@@ -140,3 +140,60 @@ test('beta direct get, metadata validation on every request, unsupported version
   }
   for (const method of ['tools/call', 'resources/directory/read', 'prompts/get']) assert.equal((await call(method, params())).error.code, -32601);
 }));
+
+test('v1.1.0 version alignment across MCP server, plugin manifest, and preserved license', () => withClient(async ({ call }) => {
+  const legacyInit = (await call('initialize', init)).result;
+  assert.deepEqual(legacyInit.serverInfo, { name: 'policy-preview-lite', version: '1.1.0' });
+  const discover = cacheable((await call('server/discover', params())).result);
+  assert.deepEqual(discover._meta[ns+'serverInfo'], { name: 'policy-preview-lite', version: '1.1.0' });
+  const manifest = JSON.parse(readFileSync(new URL('../plugin/.claude-plugin/plugin.json', import.meta.url), 'utf8'));
+  assert.equal(manifest.name, 'policy-preview-lite');
+  assert.equal(manifest.version, '1.1.0');
+  const license = readFileSync(new URL('../plugin/LICENSE', import.meta.url), 'utf8');
+  assert.match(license, /Permission is granted to install and use this skill/);
+}));
+
+test('bundled v1.1 SKILL.md served over MCP satisfies quality rules, fixed notice, and invariant boundaries', () => withClient(async ({ call }) => {
+  const read = cacheable((await call('resources/read', params({ uri: expectedUri }))).result);
+  const [{ text }] = read.contents;
+  const fixedNotice = '※ 사람 응답 0명 · 여론조사가 아니며 현장 면담 질문 초안입니다.';
+  assert.ok(text.includes(fixedNotice), 'missing exact fixed notice line');
+  for (const required of [
+    '직접 겪을 사람',
+    '현장 운영자',
+    '조용한·경계 당사자',
+    '숨은 전제',
+    '한 번에 한 질문',
+    '물음표',
+    '유도어',
+    '현재 경험',
+    '노출하지 않는다',
+    '불변 경계',
+    '요청 언어',
+    '출력 형식',
+    '비율',
+    '점수',
+    '순위',
+    '찬반',
+    '가상 답변',
+    '역할극',
+    '실명',
+    '비공개',
+    '발표 전',
+    '거부'
+  ]) {
+    assert.ok(text.includes(required), `missing required v1.1 rule token: ${required}`);
+  }
+  assert.equal(text.includes('| C01 |'), false, 'bundled skill must not embed card table');
+  assert.equal(text.includes('Nemotron-Personas-Korea'), false, 'bundled skill must not embed card dataset table');
+
+  const exampleMatch = /예시:\r?\n([^\r\n]+)\r?\n([^\r\n]+)\r?\n([^\r\n]+)\r?\n([^\r\n]+)/.exec(text);
+  assert.ok(exampleMatch, 'missing 4-line output example');
+  const [, line1, line2, line3, line4] = exampleMatch;
+  for (const [idx, line] of [line1, line2, line3].entries()) {
+    assert.ok(line.startsWith(`${idx + 1}. `), `example line ${idx + 1} must start with "${idx + 1}. "`);
+    assert.equal((line.match(/\?/g) ?? []).length, 1, `example line ${idx + 1} must have exactly one question mark`);
+    assert.equal(/\[(?:C\d{2}|현장 역할)\]/.test(line), false, `example line ${idx + 1} must not expose bracket/card tags`);
+  }
+  assert.equal(line4, fixedNotice, 'example line 4 must match exact fixed notice');
+}));

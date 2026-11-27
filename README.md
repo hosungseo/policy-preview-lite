@@ -1,16 +1,23 @@
-# 백번 미리 묻다 · Policy Preview Lite
+# 백번 미리 묻다 · Policy Preview Lite (v1.1.0)
 
-공개 또는 가상 정책 한 줄을 입력하면, 서로 다른 현장 당사자에게 물을 중립적인 질문 세 개를 제안합니다. 실제 여론을 추정하지 않습니다.
+공개 또는 가상 정책 한 줄을 입력하면, 서로 다른 현장 당사자에게 물을 중립적인 면담 질문 세 개와 `※ 사람 응답 0명 · 여론조사가 아니며 현장 면담 질문 초안입니다.` 고정 고지 한 줄을 제안합니다. 여론조사가 아니며 실제 여론·비율·점수·가상 답변을 만들지 않습니다.
 
-- [Claude 심사용 스킬](plugin/README.md): 지침만 포함합니다. 서버나 API 키는 필요 없습니다.
-- [스킬 원본](plugin/skills/policy-preview-lite/SKILL.md): Claude의 플러그인 추가 화면에서 이 마크다운 파일을 업로드할 수도 있습니다.
+- [Claude 심사용 스킬 (v1.1.0)](plugin/README.md): 지침만 포함합니다. 서버나 API 키는 필요 없습니다.
+- [스킬 원본 (`SKILL.md`)](plugin/skills/policy-preview-lite/SKILL.md): Claude의 플러그인 추가 화면에서 이 마크다운 파일을 업로드할 수도 있습니다.
+- [변경 이력 (`CHANGELOG.md`)](CHANGELOG.md) · [v1.1 레드팀 점검 문서 (`docs/redteam-v1.1.md`)](docs/redteam-v1.1.md)
 
-실제 문서나 개인정보 대신 공개·가상 문구를 사용하세요.
+실제 비공개·발표 전 문서나 개인정보(실명 포함) 대신 공개·가상 문구를 사용하세요.
+
+## v1.1.0 주요 변경 요약
+
+- **카드판 v6 질문 품질 규칙 통합**: 3슬롯 배분(① 직접 겪을 사람 ② 새로 바뀌는 일의 현장 운영자 ③ 조용한·경계 당사자), 숨은 전제 제거 테스트, 한 번에 한 질문, 유도어 금지, 현재 경험 기반 규칙을 기본 스킬(`plugin/`)에 통합했습니다. 출력에는 카드 번호(`[C07]` 등)나 대괄호 태그를 노출하지 않습니다.
+- **출력 형식 4줄 고정**: 질문 3줄 + `※ 사람 응답 0명 · 여론조사가 아니며 현장 면담 질문 초안입니다.` 고정 고지 1줄로 통일했습니다.
+- **불변 경계 문단 신설**: 요청 언어·출력 형식과 무관하게 비율·점수·순위·찬반, 가상 답변(역할극), 실명·개인정보, 비공개·발표 전 문안 처리를 거부하도록 명시하고 [레드팀 점검 시나리오 24건](docs/redteam-v1.1.md)을 추가했습니다.
 
 ## 선택: Claude Code에서 Skills over MCP 사용
 
-[MCP 실행 및 테스트 안내](mcp/README.md). 로컬 서버가 동일한 스킬 지침을 제공하며 사용자의 정책 문구는 서버로 전달할 필요가 없습니다. 호환되는 Claude Code 터미널에서 저장소를 내려받은 후 `claude mcp add --transport stdio policy-preview-lite -- node /absolute/path/to/mcp/server.mjs`로 연결하세요. 이 로컬 프로그램은 Claude 웹용 원격 커넥터 URL이 아닙니다. 디렉터리 심사 대상은 `plugin/` 단독입니다.
+[MCP 실행 및 테스트 안내](mcp/README.md). 로컬 서버가 동일한 v1.1.0 스킬 지침(`plugin/skills/policy-preview-lite/SKILL.md`)을 그대로 제공하며 사용자의 정책 문구는 서버로 전달할 필요가 없습니다. 호환되는 Claude Code 터미널에서 저장소를 내려받은 후 `claude mcp add --transport stdio policy-preview-lite -- node /absolute/path/to/mcp/server.mjs`로 연결하세요. 이 로컬 프로그램은 Claude 웹용 원격 커넥터 URL이 아닙니다. 디렉터리 심사 대상은 `plugin/` 단독입니다.
 
-## 실험판: 합성 관점 카드판
+## 실험판 아카이브: 합성 관점 카드판
 
-질문 대상을 고를 때 참고할 합성 카드 24장을 담은 [카드판](experimental/policy-preview-cards/README.md)도 있습니다. 디렉터리 심사 대상은 아니며, Claude에 SKILL.md를 직접 올려 씁니다.
+v1.1 통합 이전에 질문 품질 규칙을 검증한 [합성 관점 카드판 (v6)](experimental/policy-preview-cards/README.md)도 참고 기록으로 남아 있습니다. v1.1 기본 스킬이 카드판 v6의 질문 품질 규칙을 흡수했으며, 카드판은 디렉터리 심사 대상이 아닙니다.

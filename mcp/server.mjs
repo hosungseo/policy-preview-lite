@@ -12,7 +12,7 @@ const current = '2026-07-28';
 const prefix = 'io.modelcontextprotocol/';
 const modernCapabilities = { resources: {}, extensions: { [prefix + 'skills']: {} } };
 const versions = ['2025-11-25', '2025-06-18'];
-const info = { name: 'policy-preview-lite', version: '1.0.0' };
+const info = { name: 'policy-preview-lite', version: '1.1.0' };
 const capabilities = { resources: {} };
 const obj = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const error = (id, code, message, data) => ({ jsonrpc: '2.0', id, error: { code, message, data } });
